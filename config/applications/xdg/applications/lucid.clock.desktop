@@ -1,0 +1,29 @@
+[Desktop Entry]
+Type=Application
+Name=Clock
+GenericName=Clock
+Comment=Alarms, the time around the world, timers, a stopwatch, focus sessions and reminders
+Exec="/home/alexps-mx/.config/quickshell/lucidclock/clock"
+Icon=/home/alexps-mx/.config/quickshell/lucidclock/clock.svg
+Terminal=false
+Categories=Utility;Clock;
+Keywords=clock;alarm;timer;stopwatch;world;time;zone;countdown;pomodoro;focus;reminder;calendar;
+StartupNotify=true
+StartupWMClass=lucid.clock
+Actions=alarms;timer;stopwatch;reminders;
+
+[Desktop Action alarms]
+Name=Alarms
+Exec="/home/alexps-mx/.config/quickshell/lucidclock/clock" alarms
+
+[Desktop Action timer]
+Name=Timer
+Exec="/home/alexps-mx/.config/quickshell/lucidclock/clock" timer
+
+[Desktop Action stopwatch]
+Name=Stopwatch
+Exec="/home/alexps-mx/.config/quickshell/lucidclock/clock" stopwatch
+
+[Desktop Action reminders]
+Name=Reminders
+Exec="/home/alexps-mx/.config/quickshell/lucidclock/clock" reminders

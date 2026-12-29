@@ -1,0 +1,3 @@
+python-pywal 3.3.0-11
+yay 13.1.1-1
+yay-debug 13.1.1-1

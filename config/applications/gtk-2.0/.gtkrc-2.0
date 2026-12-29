@@ -1,0 +1,5 @@
+gtk-theme-name="adw-gtk3-dark"
+gtk-icon-theme-name="FairyWren_Dark"
+gtk-font-name="Adwaita Sans 10"
+gtk-cursor-theme-name="lucid-cursors"
+gtk-cursor-theme-size=28

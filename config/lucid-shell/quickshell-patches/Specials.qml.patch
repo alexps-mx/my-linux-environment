@@ -1,0 +1,11 @@
+--- /home/alexps-mx/lucid/Specials.qml	2026-12-27 19:50:26.796169830 -0600
++++ /home/alexps-mx/.config/quickshell/Specials.qml	2026-12-28 19:12:36.573862907 -0600
+@@ -590,7 +590,7 @@
+     function termCommand(argv, cls) {
+         const p = argv.map(root.shQuote).join(" ");
+         const c = root.shQuote(cls);
+-        return "if command -v kitty >/dev/null 2>&1; then exec kitty --class " + c + " -e " + p + "; " + "elif command -v foot >/dev/null 2>&1; then exec foot --app-id=" + c + " " + p + "; " + "elif command -v alacritty >/dev/null 2>&1; then exec alacritty --class " + c + " -e " + p + "; " + "elif command -v ghostty >/dev/null 2>&1; then exec ghostty --class=" + c + " -e " + p + "; fi";
++        return "if command -v wezterm >/dev/null 2>&1; then exec wezterm start --class " + c + " -- " + p + "; " + "elif command -v kitty >/dev/null 2>&1; then exec kitty --class " + c + " -e " + p + "; " + "elif command -v foot >/dev/null 2>&1; then exec foot --app-id=" + c + " " + p + "; " + "elif command -v alacritty >/dev/null 2>&1; then exec alacritty --class " + c + " -e " + p + "; " + "elif command -v ghostty >/dev/null 2>&1; then exec ghostty --class=" + c + " -e " + p + "; fi";
+     }
+ 
+     // exec keeps the pid that launch rules go by; drops flags a field code left empty (--uri=)

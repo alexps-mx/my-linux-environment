@@ -1,0 +1,168 @@
+# Curated Applications & Packages Inventory
+# Snapshot date: 2026-12-28 | Arch Linux x86_64
+# Raw pacman snapshots:
+#   - packages/explicit-pacman.txt (126 explicitly installed packages)
+#   - packages/aur-packages.txt (3 AUR/foreign packages)
+#   - packages/all-packages-snapshot.txt (794 total installed packages)
+#
+# Status legend:
+#   [ACTIVE]    Essential and actively used in the current environment
+#   [OPTIONAL]  Installed, configured or occasionally used
+#   [INACTIVE]  Installed on system, not actively running or superseded
+#   [VM]        QEMU/KVM virtual machine guest integration
+#   [CUSTOM]    Installed outside pacman (Git clone, local binary, or compiled plugin)
+
+## === CORE SYSTEM & SESSION ===
+base                        # [ACTIVE] Minimal Arch Linux base
+base-devel                  # [ACTIVE] Build tools (required for dynamic-cursors plugin & AUR)
+linux                       # [ACTIVE] Linux kernel (7.3.11-arch1-2)
+linux-firmware              # [ACTIVE] System firmware files
+mkinitcpio                  # [ACTIVE] Initramfs generator
+efibootmgr                  # [ACTIVE] UEFI boot manager utility
+sudo                        # [ACTIVE] Privilege elevation
+zram-generator              # [ACTIVE] Compressed RAM swap (/dev/zram0, 2.9 GiB)
+accountsservice             # [ACTIVE] User account metadata (used by SDDM & Lucid)
+sddm                        # [ACTIVE] Display manager (Lucid SDDM theme active)
+uwsm                        # [ACTIVE] Universal Wayland Session Manager (runs Hyprland session)
+networkmanager              # [ACTIVE] Network management daemon
+network-manager-applet      # [ACTIVE] nm-applet tray autostart
+wpa_supplicant              # [OPTIONAL] Wi-Fi supplicant (no Wi-Fi HW in current VM)
+smartmontools               # [OPTIONAL] Disk SMART monitoring utility
+
+## === GRAPHICS, WAYLAND & COMPOSITOR ===
+hyprland                    # [ACTIVE] Wayland compositor (0.57.2-5, Lua config API)
+xdg-desktop-portal-hyprland # [ACTIVE] Hyprland XDG portal backend
+xdg-desktop-portal-gtk      # [ACTIVE] GTK XDG portal fallback
+xdg-utils                   # [ACTIVE] XDG MIME/URL opener utilities
+xdg-terminal-exec           # [ACTIVE] Default terminal launcher (resolves to WezTerm)
+qt5-wayland                 # [ACTIVE] Qt5 Wayland platform plugin
+qt6-wayland                 # [ACTIVE] Qt6 Wayland platform plugin
+qt6-imageformats            # [ACTIVE] Extra Qt6 image format plugins (WebP, TIFF, etc.)
+qt6-webengine               # [OPTIONAL] Qt6 Chromium engine (Lucid/Qt web support)
+qt6ct                       # [ACTIVE] Qt6 configuration tool (Fusion + Lucid palette)
+kimageformats               # [ACTIVE] KDE image format plugins for Qt/Lens/Dolphin
+adw-gtk-theme               # [ACTIVE] Adwaita GTK3 theme (adw-gtk3-dark)
+papirus-icon-theme          # [ACTIVE] Icon fallback inherited by FairyWren_Dark
+intel-media-driver          # [OPTIONAL] Intel VA-API driver (unused in Virtio-GPU VM)
+libva-intel-driver          # [OPTIONAL] Legacy Intel VA-API driver
+libvpl                      # [OPTIONAL] Intel Video Processing Library
+vpl-gpu-rt                  # [OPTIONAL] Intel VPL GPU runtime
+vulkan-intel                # [OPTIONAL] Intel Vulkan ICD
+vulkan-radeon               # [OPTIONAL] AMD Vulkan ICD
+vulkan-nouveau              # [OPTIONAL] Nouveau Vulkan ICD
+xf86-video-amdgpu           # [INACTIVE] Xorg AMD DDX driver
+xf86-video-ati              # [INACTIVE] Xorg legacy ATI DDX driver
+xf86-video-nouveau          # [INACTIVE] Xorg Nouveau DDX driver
+
+## === LUCID SHELL & DESKTOP COMPONENTS ===
+quickshell                  # [ACTIVE] QML Wayland shell framework powering Lucid Shell
+awww                        # [ACTIVE] Wayland wallpaper daemon (awww-daemon)
+matugen                     # [ACTIVE] Material You color generator & template renderer
+python-pywal                # [OPTIONAL][AUR] Pywal color extraction (supported by Lucid)
+cliphist                    # [ACTIVE] Wayland clipboard history manager
+wl-clipboard                # [ACTIVE] wl-copy / wl-paste Wayland clipboard tools
+grim                        # [ACTIVE] Wayland screenshot capture
+slurp                       # [ACTIVE] Wayland region selector
+wf-recorder                 # [OPTIONAL] Wayland screen recorder (used by Lucid record)
+hyprpicker                  # [ACTIVE] Wayland screen color picker (Super+Shift+C)
+tesseract                   # [ACTIVE] OCR engine (LucidShot Super+Shift+T)
+tesseract-data-eng          # [ACTIVE] English OCR training data
+imagemagick                 # [ACTIVE] Image processing (Lucid wallpaper fit/thumbnails)
+inotify-tools               # [ACTIVE] File watching (Lucid shell helpers)
+brightnessctl               # [ACTIVE] Backlight control (F5/F6 & XF86MonBrightness)
+qrencode                    # [OPTIONAL] QR code generation (Lucid Wi-Fi/share tools)
+wtype                       # [OPTIONAL] Wayland keyboard input simulator (Lucid OSK)
+songrec                     # [OPTIONAL] Shazam audio recognition (Lucid MPRIS widget)
+cava                        # [ACTIVE] Audio visualizer backend (Lucid desktop widgets)
+libnotify                   # [ACTIVE] Desktop notification client library
+zenity                      # [OPTIONAL] GTK dialog utility (Lucid file pickers fallback)
+python-cairo                # [ACTIVE] Python Cairo bindings (Lucid helpers)
+python-dateutil             # [ACTIVE] Python date utilities (Lucid helpers)
+python-fonttools            # [ACTIVE] Font inspection (Lucid font tools)
+python-gobject              # [ACTIVE] PyGObject GTK3/GtkLayerShell (win-menu.py, snap-layouts.py)
+python-numpy                # [ACTIVE] NumPy (Lucid palette/image processing)
+python-pillow               # [ACTIVE] Pillow imaging (Lucid icon/cursor/palette scripts)
+hypridle                    # [INACTIVE] Hyprland idle daemon (installed, idleEnabled=false)
+hyprsunset                  # [INACTIVE] Blue-light filter (installed, nightLight=false)
+hyprpaper                   # [INACTIVE] Alternative wallpaper daemon (superseded by awww)
+waybar                      # [INACTIVE] Status bar (commented out; superseded by Lucid bar)
+dunst                       # [INACTIVE] Notification daemon (masked in systemd user; superseded by Lucid)
+wofi                        # [INACTIVE] App launcher (superseded by Lucid launcher)
+hyprpolkitagent             # [INACTIVE] Hyprland Polkit agent (Lucid provides lucidpolkit)
+polkit-kde-agent            # [INACTIVE] KDE Polkit agent (present in /etc/xdg/autostart)
+
+## === AUDIO & BLUETOOTH ===
+pipewire                    # [ACTIVE] PipeWire multimedia server
+pipewire-alsa               # [ACTIVE] ALSA compatibility layer
+pipewire-jack               # [ACTIVE] JACK compatibility layer
+pipewire-pulse              # [ACTIVE] PulseAudio compatibility daemon
+wireplumber                 # [ACTIVE] PipeWire session manager
+gst-plugin-pipewire         # [ACTIVE] GStreamer PipeWire plugin
+libpulse                    # [ACTIVE] PulseAudio client tools (pactl)
+bluez                       # [INACTIVE] Bluetooth stack (no BT hardware; service disabled)
+bluez-obex                  # [INACTIVE] Bluetooth OBEX file transfer
+bluez-utils                 # [INACTIVE] bluetoothctl utilities
+
+## === TERMINALS, SHELLS & MULTIPLEXERS ===
+wezterm                     # [ACTIVE] Primary GPU terminal emulator
+kitty                       # [REMOVAL PENDING] Superseded by WezTerm; run: sudo pacman -R kitty kitty-terminfo kitty-shell-integration
+konsole                     # [INACTIVE] KDE terminal emulator (installed, unused)
+fish                        # [OPTIONAL] Fish shell (configured with Starship; default inside Kitty)
+starship                    # [ACTIVE] Cross-shell prompt (Bash & Fish)
+tmux                        # [REMOVAL PENDING] Unused (replaced by Herdr); ~/.tmux.conf removed; run: sudo pacman -R tmux
+fastfetch                   # [OPTIONAL] System info fetcher (custom Lucid config)
+
+## === EDITORS & DEVELOPMENT TOOLS ===
+neovim                      # [ACTIVE] Primary modal editor (0.13.0, lazy.nvim)
+vim                         # [OPTIONAL] Classic Vim
+nano                        # [OPTIONAL] Minimal CLI editor
+git                         # [ACTIVE] Version control
+github-cli                  # [ACTIVE] GitHub CLI (`gh`, configured as git credential helper)
+yay                         # [ACTIVE][AUR] AUR helper
+yay-debug                   # [INACTIVE][AUR] Debug symbols for yay
+jq                          # [ACTIVE] JSON CLI processor (used by Lucid & scripts)
+fd                          # [ACTIVE] Fast file finder
+ripgrep                     # [ACTIVE] Required for Neovim Snacks.picker.grep (16.0.0-1, dep of ripgrep-all)
+fzf                         # [ACTIVE] Fuzzy finder (integrated with Neovim NvimTree)
+zoxide                      # [ACTIVE] Smart directory jumper (integrated with Neovim NvimTree)
+bat                         # [OPTIONAL] Cat clone with syntax highlighting
+wget                        # [OPTIONAL] HTTP downloader
+
+## === FILE MANAGEMENT, ARCHIVES & BROWSER ===
+dolphin                     # [ACTIVE] Sole GUI file manager (Super+E, inode/directory default, Dock pin, Win Explorer keys)
+yazi                        # [ACTIVE] Terminal file manager (integrated in Neovim & Herdr)
+chafa                       # [ACTIVE] Terminal image previewer (used by Yazi)
+ffmpegthumbnailer           # [ACTIVE] Video thumbnailer (Lumen / Dolphin / Yazi)
+7zip                        # [OPTIONAL] Archive tool
+gvfs                        # [ACTIVE] Virtual filesystem daemon
+gvfs-dnssd                  # [OPTIONAL] GVFS DNS-SD discovery
+gvfs-nfs                    # [OPTIONAL] GVFS NFS support
+gvfs-smb                    # [OPTIONAL] GVFS SMB/CIFS support
+gvfs-wsdd                   # [OPTIONAL] GVFS Web Services Dynamic Discovery
+sshfs                       # [OPTIONAL] SSH FUSE filesystem
+firefox                     # [ACTIVE] Primary web browser (Wayland native)
+gnome-calculator            # [OPTIONAL] Calculator (floating window rule + Glass 0.88)
+kdeconnect                  # [ACTIVE] Phone/desktop sync daemon (running via XDG autostart)
+htop                        # [ACTIVE] Process monitor (bound to special:sysmon via Ctrl+Shift+Esc)
+
+## === FONTS ===
+ttf-jetbrains-mono-nerd     # [ACTIVE] Terminal & icon monospace Nerd Font
+noto-fonts                  # [ACTIVE] Fallback sans/serif/mono fonts
+noto-fonts-cjk              # [ACTIVE] CJK glyph coverage
+noto-fonts-emoji            # [ACTIVE] Color emoji font
+ttf-dejavu                  # [OPTIONAL] Standard DejaVu fonts
+ttf-liberation              # [OPTIONAL] Metric-compatible Liberation fonts
+
+## === VM GUEST INTEGRATION ===
+spice-vdagent               # [VM][ACTIVE] SPICE guest agent (clipboard & display resize)
+xclip                       # [VM][ACTIVE] X11 clipboard utility (used by ~/.local/bin/spice-wl-sync)
+
+## === NON-PACMAN / CUSTOM INSTALLED COMPONENTS ===
+# Lucid Shell (upstream Git clone)     : ~/lucid -> installed to ~/.config/quickshell (v1.21.2, commit 5ce4e7d)
+# hypr-dynamic-cursors (compiled .so)  : ~/.local/share/lucid/plugins/dynamic-cursors.so (v0.1, built via cursor-plugin.sh)
+# Herdr (local binary)                 : ~/.local/bin/herdr (v0.9.5, terminal workspace/agent multiplexer)
+# Antigravity CLI (local binary)       : ~/.local/bin/agy
+# spice-wl-sync (custom Python script) : ~/.local/bin/spice-wl-sync (X11<->Wayland SPICE clipboard bridge)
+# GoogleSansFlex font (OFL)            : ~/.local/share/fonts/lucid/GoogleSansFlex.ttf
+# FairyWren_Dark / FairyWren_Light     : ~/.local/share/icons/FairyWren_{Dark,Light}
+# lucid-cursors (Nimbus/Bibata theme)  : ~/.local/share/icons/lucid-cursors

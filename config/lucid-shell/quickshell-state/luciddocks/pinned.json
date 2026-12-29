@@ -1,0 +1,25 @@
+{
+    "pinnedApps": [
+        {
+            "appId": "firefox",
+            "appKey": "firefox",
+            "command": "/usr/lib/firefox/firefox",
+            "iconName": "firefox",
+            "name": "Firefox"
+        },
+        {
+            "appId": "org.kde.dolphin",
+            "appKey": "org.kde.dolphin",
+            "command": "dolphin",
+            "iconName": "org.kde.dolphin",
+            "name": "Dolphin"
+        },
+        {
+            "appId": "org.wezfurlong.wezterm",
+            "appKey": "org.wezfurlong.wezterm",
+            "command": "wezterm start --cwd .",
+            "iconName": "org.wezfurlong.wezterm",
+            "name": "WezTerm"
+        }
+    ]
+}

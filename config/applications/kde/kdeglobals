@@ -1,0 +1,5 @@
+[General]
+TerminalApplication=wezterm
+
+[UiSettings]
+ColorScheme=Lucid

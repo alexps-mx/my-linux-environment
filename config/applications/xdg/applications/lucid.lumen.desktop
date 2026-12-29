@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Lumen
+GenericName=File Manager
+Comment=Browse and organise your files
+Exec="/home/alexps-mx/.config/quickshell/lucidlumen/lumen" %U
+Icon=/home/alexps-mx/.config/quickshell/lucidlumen/lumen.svg
+Terminal=false
+Categories=System;FileTools;FileManager;
+Keywords=files;folders;browse;explorer;manager;
+StartupNotify=true
+StartupWMClass=lucid.lumen
+Actions=new-window;
+MimeType=inode/directory;
+
+[Desktop Action new-window]
+Name=New Window
+Exec="/home/alexps-mx/.config/quickshell/lucidlumen/lumen"

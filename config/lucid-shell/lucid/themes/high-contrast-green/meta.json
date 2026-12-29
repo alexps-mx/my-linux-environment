@@ -1,0 +1,11 @@
+{
+  "id": "high-contrast-green",
+  "name": "High Contrast Green",
+  "desc": "Pure black, pure white, and vivid emerald green",
+  "swatchBg": "#000000",
+  "swatchAccent": "#00e676",
+  "wallpaperDir": "high-contrast-blue",
+  "source": "custom",
+  "detected": "lucid",
+  "user": true
+}

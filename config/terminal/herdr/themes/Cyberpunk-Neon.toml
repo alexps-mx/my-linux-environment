@@ -1,0 +1,84 @@
+# Experimental Theme: Cyberpunk-Neon
+# Standalone reference copy for Herdr 0.9.5
+# Palette:
+#   Background:       #050705
+#   Main panel:       #101410
+#   Secondary panel:  #171D16
+#   Primary accent:   #C6FF36
+#   Secondary accent: #8DFF00
+#   Text:             #E5EBDD
+#   Muted text:       #788273
+#   Borders:          #303A29
+
+[theme]
+name = "catppuccin"
+auto_switch = false
+
+[theme.custom]
+panel_bg = "reset"
+sidebar_bg = "reset"
+active_row_bg = "#171D16"
+selection_bg = "#253814"
+surface0 = "reset"
+surface1 = "#171D16"
+surface_dim = "#303A29"
+text = "#E5EBDD"
+subtext0 = "#788273"
+overlay0 = "#788273"
+overlay1 = "#8DFF00"
+accent = "#C6FF36"
+green = "#8DFF00"
+yellow = "#C6FF36"
+mauve = "#8DFF00"
+teal = "#5CE68A"
+blue = "#7AE582"
+peach = "#D9FF54"
+red = "#FF4D6D"
+
+[ui]
+sidebar_width = 24
+sidebar_min_width = 18
+sidebar_max_width = 32
+sidebar_start_collapsed = false
+sidebar_collapsed_mode = "compact"
+pane_borders = "always"
+pane_outer_borders = true
+pane_gaps = false
+pane_scrollbars = false
+show_agent_labels_on_pane_borders = true
+hide_tab_bar_when_single_tab = false
+tab_bar_position = "top"
+tab_bar_right_separator = " │ "
+tab_bar_right = [
+  { type = "zoom" },
+  { type = "command", command = "python3 ~/.config/herdr/themes/cyberpunk-status.py", interval_seconds = 3, timeout_seconds = 2 },
+  { type = "datetime", format = "%H:%M" },
+]
+status_indicators = "symbols"
+accent = "#C6FF36"
+
+[ui.sidebar.agents]
+row_gap = 0
+rows = [
+  [
+    { token = "state_icon", fg = "#C6FF36", bold = true },
+    { token = "workspace", fg = "#E5EBDD", bold = true },
+    { token = "tab", fg = "#788273" },
+  ],
+  [
+    { token = "agent", fg = "#8DFF00" },
+  ],
+]
+
+[ui.sidebar.spaces]
+row_gap = 0
+rows = [
+  [
+    { token = "state_icon", fg = "#C6FF36", bold = true },
+    { token = "workspace", fg = "#E5EBDD", bold = true },
+  ],
+  [
+    { token = "branch", fg = "#8DFF00" },
+    { token = "git_status", fg = "#C6FF36" },
+  ],
+]

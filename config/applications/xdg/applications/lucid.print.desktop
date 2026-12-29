@@ -1,0 +1,27 @@
+[Desktop Entry]
+Type=Application
+Name=Print
+Name[es]=Impresoras
+GenericName=Printers
+GenericName[es]=Impresoras y escáner
+Comment=Your printers, what they are printing, adding one and its options, and scanning
+Comment[es]=Tus impresoras, lo que están imprimiendo, agregar una, sus opciones y escanear
+Exec="/home/alexps-mx/.config/quickshell/lucidprint/print"
+Icon=/home/alexps-mx/.config/quickshell/lucidprint/print.svg
+Terminal=false
+Categories=Settings;HardwareSettings;Printing;
+Keywords=printer;print;printing;cups;queue;ink;scanner;scan;paper;
+Keywords[es]=impresora;imprimir;cola;tinta;escáner;escanear;papel;
+StartupNotify=true
+StartupWMClass=lucid.print
+Actions=add;scan;
+
+[Desktop Action add]
+Name=Add a printer
+Name[es]=Agregar impresora
+Exec="/home/alexps-mx/.config/quickshell/lucidprint/print" add
+
+[Desktop Action scan]
+Name=Scan
+Name[es]=Escanear
+Exec="/home/alexps-mx/.config/quickshell/lucidprint/print" scan

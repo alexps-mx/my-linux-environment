@@ -1,0 +1,11 @@
+{
+  "id": "high-contrast-red",
+  "name": "High Contrast Red",
+  "desc": "Pure black, pure white, and vivid crimson red",
+  "swatchBg": "#000000",
+  "swatchAccent": "#ff3333",
+  "wallpaperDir": "high-contrast-blue",
+  "source": "custom",
+  "detected": "lucid",
+  "user": true
+}

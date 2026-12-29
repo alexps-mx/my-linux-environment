@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+import subprocess, time
+
+def get_x11():
+    try:
+        return subprocess.check_output(["xclip", "-o", "-selection", "clipboard"], stderr=subprocess.DEVNULL)
+    except Exception:
+        return None
+
+def set_x11(data):
+    try:
+        subprocess.run(["xclip", "-i", "-selection", "clipboard"], input=data, stderr=subprocess.DEVNULL)
+    except Exception:
+        pass
+
+def get_wl():
+    try:
+        return subprocess.check_output(["wl-paste", "--no-newline"], stderr=subprocess.DEVNULL)
+    except Exception:
+        return None
+
+def set_wl(data):
+    try:
+        subprocess.run(["wl-copy"], input=data, stderr=subprocess.DEVNULL)
+    except Exception:
+        pass
+
+subprocess.Popen(["spice-vdagent"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+last_x = get_x11()
+last_w = get_wl()
+
+while True:
+    time.sleep(0.4)
+    x = get_x11()
+    if x is not None and x != last_x:
+        last_x = x
+        if x != last_w:
+            set_wl(x)
+            last_w = x
+        continue
+    w = get_wl()
+    if w is not None and w != last_w:
+        last_w = w
+        if w != last_x:
+            set_x11(w)
+            last_x = w

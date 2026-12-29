@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Lucid Settings
+Comment=Change how Lucid looks and works
+Exec=qs ipc call settings open
+Icon=/home/alexps-mx/.config/quickshell/lucidprefs/settings.svg
+Terminal=false
+Categories=Settings;DesktopSettings;
+Keywords=settings;preferences;options;configure;

@@ -1,0 +1,11 @@
+{
+  "id": "high-contrast-wb",
+  "name": "High Contrast W&B",
+  "desc": "Pure black, pure white, and high-contrast monochrome grays",
+  "swatchBg": "#000000",
+  "swatchAccent": "#ffffff",
+  "wallpaperDir": "high-contrast-blue",
+  "source": "custom",
+  "detected": "lucid",
+  "user": true
+}

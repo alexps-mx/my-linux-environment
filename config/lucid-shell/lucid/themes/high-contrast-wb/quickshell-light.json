@@ -1,0 +1,46 @@
+{
+  "source_color": "#000000",
+
+  "primary": "#000000",
+  "on_primary": "#ffffff",
+  "primary_container": "#d6d6d6",
+  "on_primary_container": "#000000",
+  "inverse_primary": "#ffffff",
+
+  "secondary": "#333333",
+  "on_secondary": "#ffffff",
+  "secondary_container": "#e0e0e0",
+  "on_secondary_container": "#000000",
+
+  "tertiary": "#595959",
+  "on_tertiary": "#ffffff",
+  "tertiary_container": "#e6e6e6",
+  "on_tertiary_container": "#000000",
+
+  "error": "#1f1f1f",
+  "on_error": "#ffffff",
+  "error_container": "#d6d6d6",
+  "on_error_container": "#000000",
+
+  "surface": "#ffffff",
+  "on_surface": "#000000",
+  "surface_variant": "#e8e8e8",
+  "on_surface_variant": "#262626",
+  "surface_dim": "#f2f2f2",
+  "surface_bright": "#ffffff",
+  "surface_tint": "#000000",
+  "surface_container_lowest": "#ffffff",
+  "surface_container_low": "#f5f5f5",
+  "surface_container": "#ededed",
+  "surface_container_high": "#e3e3e3",
+  "surface_container_highest": "#d6d6d6",
+
+  "outline": "#595959",
+  "outline_variant": "#bdbdbd",
+
+  "inverse_surface": "#000000",
+  "inverse_on_surface": "#ffffff",
+
+  "shadow": "#000000",
+  "scrim": "#000000"
+}

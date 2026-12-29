@@ -1,0 +1,25 @@
+{
+    "pinnedApps": [
+        {
+            "appId": "firefox",
+            "appKey": "firefox",
+            "command": "/usr/lib/firefox/firefox",
+            "iconName": "firefox",
+            "name": "Firefox"
+        },
+        {
+            "appId": "lucid.lumen",
+            "appKey": "lucid.lumen",
+            "command": "\"/home/alexps-mx/.config/quickshell/lucidlumen/lumen\"",
+            "iconName": "/home/alexps-mx/.config/quickshell/lucidlumen/lumen.svg",
+            "name": "Lumen"
+        },
+        {
+            "appId": "kitty",
+            "appKey": "kitty",
+            "command": "kitty",
+            "iconName": "kitty",
+            "name": "kitty"
+        }
+    ]
+}

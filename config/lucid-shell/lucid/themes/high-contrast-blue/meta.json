@@ -1,0 +1,10 @@
+{
+  "id": "high-contrast-blue",
+  "name": "High Contrast Blue",
+  "desc": "Pure black, pure white, and vivid electric blue",
+  "swatchBg": "#000000",
+  "swatchAccent": "#00a6ff",
+  "source": "custom",
+  "detected": "lucid",
+  "user": true
+}

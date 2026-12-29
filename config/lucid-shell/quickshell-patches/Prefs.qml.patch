@@ -1,0 +1,24 @@
+--- /home/alexps-mx/lucid/Prefs.qml	2026-12-27 19:50:26.796169830 -0600
++++ /home/alexps-mx/.config/quickshell/Prefs.qml	2026-12-28 15:53:33.015574188 -0600
+@@ -2296,9 +2296,19 @@
+         for (var i = 0; i < keys.length; i++) root.set(keys[i], root.defaults[keys[i]])
+     }
+ 
+-    // a custom folder overrides every theme's own
++    // a custom folder overrides every theme's own; a user theme may also point
++    // at a shared wallpaper folder via "wallpaperDir" in its meta.json
+     function wallpaperDirFor(themeId) {
+-        return root.wallpaperFolder !== "" ? root.wallpaperFolder : (Quickshell.env("HOME") + "/Pictures/wallpapers/" + themeId);
++        if (root.wallpaperFolder !== "")
++            return root.wallpaperFolder;
++        var list = root.userThemes || [];
++        for (var i = 0; i < list.length; i++) {
++            if (list[i].id === themeId && list[i].wallpaperDir) {
++                var w = String(list[i].wallpaperDir);
++                return w.indexOf("/") === 0 ? w : (Quickshell.env("HOME") + "/Pictures/wallpapers/" + w);
++            }
++        }
++        return Quickshell.env("HOME") + "/Pictures/wallpapers/" + themeId;
+     }
+ 
+     // must write through the alias — a bracket write on the adapter is dropped
