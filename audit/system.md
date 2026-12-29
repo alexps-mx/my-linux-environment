@@ -14,7 +14,7 @@
 | **Kernel** | `Linux 7.3.11-arch1-2 #1 SMP PREEMPT_DYNAMIC Thu, 24 Dec 2026 19:23:27 +0000` | `uname -a` |
 | **Architecture** | `x86_64` (64-bit, Little Endian) | `lscpu` |
 | **Locale** | `en_US.UTF-8` | `env` (`LANG`) |
-| **Total Installed Packages** | `794` (`126` explicit via `pacman -Qe`, `3` foreign/AUR via `pacman -Qm`) | `pacman -Q` |
+| **Total Installed Packages** | `790` (`124` explicit via `pacman -Qe`, `3` foreign/AUR via `pacman -Qm`) | `pacman -Q` |
 
 ---
 

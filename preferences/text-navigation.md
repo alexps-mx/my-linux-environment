@@ -22,7 +22,7 @@ The environment explicitly separates **GUI text editing** (Windows-compatible `C
 
 Configured in `~/.config/wezterm/wezterm.lua`:
 - **Smart `Ctrl + C`:** Copies selection to both `Clipboard` and `PrimarySelection` and clears selection if text is highlighted; otherwise passes standard `Ctrl+C` (`SIGINT`) to the running process.
-- **`Super + V`:** Pastes from `Clipboard` *(changed from `Ctrl+V` on 2026-12-28 so raw `Ctrl+V` reaches terminal apps such as Neovim Visual Block mode `<C-v>`)* — note: currently shadowed by Hyprland global `SUPER+V` (Clipboard history).
+- **`Super + V`:** Pastes from `Clipboard` *(changed from `Ctrl+V` on 2026-12-28 so raw `Ctrl+V` reaches terminal apps such as Neovim Visual Block mode `<C-v>`)*; Hyprland clipboard history moved to `Super + Shift + V` (verified live).
 - **Copy-on-Select:** Releasing Left Mouse Button (single, double, or triple click; plain, `Shift`, or `Alt`) automatically copies the selection to `ClipboardAndPrimarySelection` (single click without drag opens links).
 - **Smooth Wayland Scroll:** Mouse wheel scrolls `2` lines per step (`scroll_lines = 2`) in both normal and alternate buffers.
 
@@ -61,6 +61,6 @@ Configured in `~/.tmux.conf`:
 ## 6. System Clipboard Stack
 
 - **Wayland Clipboard:** `wl-clipboard` (`wl-copy`/`wl-paste`) + `cliphist` history daemon managed by Quickshell (`wl-paste --type text/image --watch cliphist store`).
-- **Clipboard History UI:** `Super + V` opens Lucid Launcher in clipboard mode.
+- **Clipboard History UI:** `Super + Shift + V` opens Lucid Launcher in clipboard mode *(moved from `Super + V` on 2026-12-28)*.
 - **GTK Middle-Click Paste:** Disabled (`org.gnome.desktop.interface gtk-enable-primary-paste = false`).
 - **VM Clipboard Bridge:** `spice-vdagent` active; `~/.local/bin/spice-wl-sync` script also present for X11<->Wayland sync.

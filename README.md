@@ -2,7 +2,7 @@
 
 Comprehensive, read-only audit snapshot and source-of-truth documentation for reproducing a personal **Arch Linux + Hyprland + Lucid Shell** desktop environment.
 
-> **Current Phase:** Applied Configuration Snapshot (2026-12-28). Approved user-level changes have been applied to both the live system and this repository with pre-change backups in [`backups/2026-12-28/`](backups/2026-12-28/). Package removals (`kitty`, `tmux`) require interactive `sudo` approval by the user. See [`AGENTS.md`](AGENTS.md) for current rules and status.
+> **Current Phase:** Finalized & Verified Environment Snapshot (updated 2026-12-28). All approved changes—including `kitty`/`tmux` removal and the `Super+V` / `Super+Shift+V` shortcut update—have been applied and verified on the live system. Pre-change originals are preserved in [`backups/2026-12-28/`](backups/2026-12-28/) and [`backups/2026-12-28-super-v/`](backups/2026-12-28-super-v/). See [`AGENTS.md`](AGENTS.md) for details.
 
 ## Environment Summary
 
@@ -14,15 +14,14 @@ Comprehensive, read-only audit snapshot and source-of-truth documentation for re
 | **Desktop Shell** | Lucid Shell on Quickshell | Lucid `v1.21.2` (`Sn3akyy1/lucid@5ce4e7d`), `quickshell 0.3.2-1` |
 | **Active Theme** | `high-contrast-wb` (dark mode, custom user theme) | Monochrome black/white Material 3 palette via Lucid/Matugen |
 | **Default Terminal** | WezTerm (`TERMINAL=wezterm`, independent of Kitty) | `wezterm 20260716-195552-76b606ec` (own `lucid-colors.conf` + `lucid-glass.conf`, `JetBrainsMono Nerd Font Mono`) |
-| **Secondary Terminal** | Kitty (deprecated — pending `sudo pacman -R`) | `kitty 0.51.1-1` (no longer used by WezTerm, Dock, or Lucid specials) |
 | **Login Shell & Prompt** | GNU Bash `5.3.20` + Starship `1.28.1` | Fish `4.10.0` also installed and configured with Starship |
-| **Multiplexer** | `herdr 0.9.5` (`Ctrl+Space` prefix, Cyberpunk-Neon theme) | `herdr` (`~/.local/bin/herdr`); `tmux` config removed & package pending `sudo pacman -R` |
+| **Multiplexer** | `herdr 0.9.5` (`Ctrl+Space` prefix, Cyberpunk-Neon theme) | `herdr` (`~/.local/bin/herdr`); `tmux` & `~/.tmux.conf` removed |
 | **Editor** | Neovim `v0.13.0` (`lazy.nvim`, Oxocarbon + Cyberpunk custom highlights, NvimTree, Snacks + `ripgrep`, Yazi, render-markdown) | `neovim 0.13.0-1`, `ripgrep 16.0.0-1` (verified `rg=1`) |
 | **File Manager** | KDE **Dolphin** (sole file manager: `Super+E`, `inode/directory`, Dock pin, Windows Explorer shortcuts) + **Yazi** (TUI) | `dolphin 26.12.0-1`, `yazi 26.9.1-2` (Lumen portal removed; Lumen binary kept inside Lucid) |
 | **Browser** | Mozilla Firefox `162.0.2` (Wayland native, Glass opacity `0.88`) | `firefox 162.0.2-1` |
 | **Wallpaper Daemon** | `awww-daemon` (`awww 0.12.1-1`) | Per-theme folders in `~/Pictures/wallpapers/` |
 | **Audio** | PipeWire `1.6.12` + WirePlumber `0.5.21` + `pipewire-pulse` | Built-in Audio Analog Stereo (ICH9 HD Audio) |
-| **Clipboard** | `wl-clipboard` + `cliphist` (managed by Quickshell) | `Super+V` opens Lucid clipboard history |
+| **Clipboard** | `wl-clipboard` + `cliphist` (managed by Quickshell) | `Super+Shift+V` opens Lucid clipboard history (`Super+V` reserved for WezTerm Paste) |
 | **Screenshots / OCR / Picker** | LucidShot (`grim` + `slurp` + `tesseract` + `hyprpicker`) | `Print`, `Super+Print`, `Super+D`, `Super+Shift+T`, `Super+Shift+C` |
 
 ## Key Design Characteristics
@@ -69,9 +68,9 @@ my-linux-environment/
 │   └── reference-screenshots/    # Captured live Wayland screenshots (`desktop-full.png`, `top-bar.png`)
 ├── packages/                     # Package inventories for future reproduction
 │   ├── applications.txt          # Curated & categorized software inventory
-│   ├── explicit-pacman.txt       # Raw `pacman -Qe` snapshot (126 packages)
+│   ├── explicit-pacman.txt       # Raw `pacman -Qe` snapshot (124 packages)
 │   ├── aur-packages.txt          # Raw `pacman -Qm` snapshot (3 packages)
-│   └── all-packages-snapshot.txt # Raw `pacman -Q` snapshot (794 total packages)
+│   └── all-packages-snapshot.txt # Raw `pacman -Q` snapshot (790 total packages)
 └── audit/                        # Detailed technical audit reports
     ├── system.md                 # OS, kernel, hardware, boot, graphics, audio, network, session
     ├── applications.md           # Complete application audit (essential, optional, inactive, custom)

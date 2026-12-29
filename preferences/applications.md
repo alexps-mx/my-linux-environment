@@ -10,9 +10,9 @@ Documented from live environment variables, XDG defaults (`mimeapps.list`, `xdg-
 | --- | --- | --- | --- |
 | **Desktop Shell** | Lucid Shell (`quickshell`) | — (`waybar`, `dunst`, `wofi` inactive) | `modules/autostart.lua` -> `launch-shell.sh` |
 | **App Launcher** | Lucid Launcher | `wofi` (inactive) | Tap `Super` (`qs ipc call launcher toggle`), `Super+P` (commands) |
-| **Terminal Emulator** | **WezTerm** (independent) | — (`kitty` pending removal, `konsole` unused) | `TERMINAL=wezterm`, `xdg-terminals.list`, `kdeglobals`, Dock pin, `Super+Return` -> `xdg-terminal-exec` |
+| **Terminal Emulator** | **WezTerm** (independent) | — (`kitty` removed, `konsole` unused) | `TERMINAL=wezterm`, `xdg-terminals.list`, `kdeglobals`, Dock pin, `Super+Return` -> `xdg-terminal-exec` |
 | **Interactive Shell** | **GNU Bash** + Starship | **Fish** + Starship (used by Kitty) | Login shell `/usr/bin/bash`, `~/.bashrc` |
-| **Terminal Multiplexer** | **Herdr** (`0.9.5`, unchanged) | — (`tmux` config removed, pkg pending removal) | CLI (`~/.config/herdr/config.toml`) |
+| **Terminal Multiplexer** | **Herdr** (`0.9.5`, unchanged) | — (`tmux` removed) | CLI (`~/.config/herdr/config.toml`) |
 | **Code / Text Editor** | **Neovim** (`0.13.0`) | `vim`, `nano` | CLI (`~/.config/nvim/init.lua`) |
 | **File Manager (GUI)** | **KDE Dolphin** (sole file manager) | — (Lumen kept installed, portal & hotkey disabled) | `Super+E` -> Dolphin; `mimeapps.list` -> Dolphin; Dock pin -> Dolphin; `hyprland-portals.conf` -> `kde;gtk;gnome` |
 | **File Manager (TUI)** | **Yazi** | — | CLI, Neovim (`<Space>y`/`<Space>Y`), Herdr (`prefix+y`) |
@@ -21,7 +21,7 @@ Documented from live environment variables, XDG defaults (`mimeapps.list`, `xdg-
 | **System Monitor** | **htop** | — | `Ctrl+Shift+Esc` -> `special:sysmon` (`lucid.htop`) |
 | **Screenshots & OCR** | **LucidShot** (`grim` + `slurp` + `tesseract` + `hyprpicker`) | — | `Print`, `Super+Print`, `Super+D`, `Super+Shift+T`, `Super+Shift+C` |
 | **Screen Recording** | **wf-recorder** via Lucid | — | Lucid Control Centre (`recordCountdown=3`, `recordEncoder=auto`) |
-| **Clipboard Manager** | **cliphist** + `wl-clipboard` via Lucid | — | `Super+V` -> Lucid Launcher clipboard |
+| **Clipboard Manager** | **cliphist** + `wl-clipboard` via Lucid | — | `Super+Shift+V` -> Lucid Launcher clipboard |
 | **Notifications** | **Lucid Notif** | `dunst` (masked in systemd) | `Super+N` panel + toasts |
 | **Calculator** | **GNOME Calculator** | Lucid Launcher built-in calculator | Floating rule (`200x400`) + Glass `0.88` |
 | **Phone Sync** | **KDE Connect** | — | Running daemon + Lucid integration |

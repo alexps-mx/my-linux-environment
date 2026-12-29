@@ -45,7 +45,7 @@ Every item that could not be inspected, verified, or determined with 100% certai
 
 | Item | Status | Details |
 | --- | --- | --- |
-| **Package removal (`kitty`, `kitty-terminfo`, `kitty-shell-integration`, `tmux`)** | `PENDING USER SUDO` | `sudo -n true` requires a password. Run: `sudo pacman -R kitty kitty-terminfo kitty-shell-integration tmux` |
-| **WezTerm `Super+V` vs Hyprland global `SUPER+V`** | `CONFLICT (INTENTIONAL)` | Per user instructions, WezTerm paste changed from `Ctrl+V` to `Super+V` and Hyprland global binds were NOT modified. Hyprland's `SUPER+V` (Clipboard history) intercepts `Super+V` until user decides how to resolve. |
+| **Package removal (`kitty`, `kitty-terminfo`, `kitty-shell-integration`, `tmux`)** | `RESOLVED (2026-12-28)` | Verified uninstalled via `pacman -Q`. Leftover unused `~/.config/kitty/` directory remains on disk (backed up). |
+| **WezTerm `Super+V` vs Hyprland global `SUPER+V`** | `RESOLVED (VERIFIED LIVE)` | Verified via `hyprctl binds -j`: `clipboard` is live on `65|V` (`SUPER + SHIFT + V`) and no `64|V` bind exists. |
 | **KDE native file dialog portal (`xdg-desktop-portal-kde`)** | `OPTIONAL` | `hyprland-portals.conf` sets `FileChooser=kde;gtk;gnome` and `lucid.portal` was removed, so Lumen is no longer used. Because `xdg-desktop-portal-kde` is not installed (and depends on `plasma-workspace`), file dialogs fall back to `xdg-desktop-portal-gtk` until/unless the user installs it. |
-| **Session reload for live changes** | `PENDING USER APPROVAL` | Reload Hyprland (`hyprctl reload`) and restart Lucid Shell (or log out/in) so `Super+E -> dolphin`, `pinned.json`, `Dock.qml`, `Specials.qml`, and `xdg-desktop-portal` changes take effect in the running session. |
+| **Lucid Shell / portal restart** | `OPTIONAL / RECOMMENDED` | Hyprland binds (`Super+E`, `Super+Shift+V`) are already live. Restart Lucid Shell (or log out/in) if not done yet to load updated `pinned.json`, `Dock.qml`, `Specials.qml`, and `hyprland-portals.conf`. |

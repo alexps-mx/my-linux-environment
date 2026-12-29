@@ -18,7 +18,7 @@
 | **Custom Overlay Popups (`win-menu.py`, `snap-layouts.py`)** | 11 (`Alt+Space` menu keys + `Esc`) | 0 | `~/.config/hypr/user-scripts/*.py` |
 | **Lucid Shell Internal UIs (Lumen, Lens, Switcher, Session, Shot)** | ~86 | 0 | `~/.config/quickshell/lucid*/` |
 | **WezTerm (Active Terminal)** | 2 custom keybinds (`Ctrl+C` smart, `Super+V` paste) + 12 mouse bindings (+ built-in defaults) | 0 | `~/.config/wezterm/wezterm.lua` |
-| **tmux** | 0 (removed `~/.tmux.conf`; backed up in `backups/2026-12-28/home/.tmux.conf`) | Package removal pending | — |
+| **tmux** | 0 (package uninstalled; `~/.tmux.conf` removed and backed up in `backups/2026-12-28/home/.tmux.conf`) | Removed | — |
 | **Herdr (0.9.5)** | 6 custom overrides (`prefix = ctrl+space`, `Alt+h/j/k/l`, `prefix+y`) — unchanged | 0 | `~/.config/herdr/config.toml` |
 | **Bash / Readline (`/etc/inputrc`)** | 15 explicit bindings (+ Emacs defaults) | 0 | `/etc/inputrc` |
 | **Neovim (`init.lua`)** | 54 custom mappings (global + Snacks + Yazi + NvimTree + Markdown) | 1 disabled (`neo-tree` `<leader>e`) | `~/.config/nvim/init.lua` |
@@ -41,7 +41,7 @@ Verified active via `/run/user/1000/lucid-keybinds-status.json` (`"total":94, "a
 | `Super + P` | Open Lucid Command Launcher | Lucid | `qs ipc call launcher command` | — | Yes | None |
 | `Super + B` | Open Lucid Wallpaper Picker | Lucid | `qs ipc call launcher wallpaper` | — | Yes | None |
 | `Super + T` | Open Lucid Theme Picker | Lucid | `qs ipc call launcher theme` | — | Yes | None |
-| `Super + V` | Open Lucid Clipboard History | Lucid | `qs ipc call launcher clipboard` | — | Yes | None |
+| `Super + Shift + V` | Open Lucid Clipboard History *(reassigned from `Super + V` on 2026-12-28)* | Lucid | `qs ipc call launcher clipboard` | — | Yes (verified live) | Frees `Super + V` exclusively for WezTerm Paste |
 | `Super + I` | Toggle Lucid Settings | Lucid | `qs ipc call settings toggle` | — | Yes | None |
 | `Super + .` (`period`) | Toggle Lucid Emoji Picker (`lucidmoji`) | Lucid | `qs ipc call moji toggle` | — | Yes | None |
 | `Super + Ctrl + O` | Toggle On-Screen Keyboard | Lucid | `qs ipc call keyboard toggle` | — | Yes | None |
@@ -191,16 +191,16 @@ Entered from `Alt+Space` -> `M` (`user_win_move`, floating windows only) or `S` 
 | Key / Mouse | Action Performed | Scope | Active | Conflicts / Notes |
 | --- | --- | --- | --- | --- |
 | `Ctrl + C` | If text is selected: copy to Clipboard + PrimarySelection & clear selection. If nothing selected: send literal `Ctrl+C` (SIGINT) | WezTerm | Yes | Smart Windows/Linux bridge; preserves SIGINT |
-| `Super + V` | Paste from Clipboard *(changed from `Ctrl+V` on 2026-12-28)* | WezTerm | Yes | **CONFLICT:** Hyprland global `SUPER+V` (Clipboard history) intercepts `Super+V` before WezTerm; Hyprland bind intentionally untouched pending user decision |
+| `Super + V` | Paste from Clipboard *(changed from `Ctrl+V` on 2026-12-28)* | WezTerm | Yes | **Conflict resolved (verified live):** Hyprland clipboard history is now `Super + Shift + V` (`65|V`), and no `64|V` bind exists |
 | `Left Click Release` (single/double/triple, with/without `Shift`/`Alt`) | Auto-copy selection to Clipboard + PrimarySelection (or open link on single click) | WezTerm | Yes | 8 mouse bindings |
 | `Wheel Up / Down` (plain or `Shift`, normal screen) | Scroll ±2 lines (`scroll_lines = 2`) | WezTerm | Yes | Overrides Wayland high-delta pixel scroll |
 | Built-in WezTerm defaults (`Ctrl+Shift+C/V/T/W/F/N/+/-/0`, etc.) | Standard WezTerm copy/paste/tabs/search/zoom | WezTerm | Yes (not overridden) | `disable_default_key_bindings` is NOT set |
 
-### 4.2 Kitty — Deprecated (Pending Removal)
-- No longer used by WezTerm, Dock, `Specials.qml`, `lucid-specials.lua`, or `modules/binds.lua`. Pending `sudo pacman -R kitty kitty-terminfo kitty-shell-integration`.
+### 4.2 Kitty — Removed (2026-12-28)
+- `kitty`, `kitty-terminfo`, and `kitty-shell-integration` are uninstalled; no active configs launch or depend on Kitty.
 
-### 4.3 tmux — Removed
-- `~/.tmux.conf` removed (preserved in `backups/2026-12-28/home/.tmux.conf`). Package pending `sudo pacman -R tmux`.
+### 4.3 tmux — Removed (2026-12-28)
+- `tmux` is uninstalled and `~/.tmux.conf` was removed (preserved in `backups/2026-12-28/home/.tmux.conf`).
 
 ### 4.4 Herdr (`~/.config/herdr/config.toml`, Herdr `0.9.5`) — Unchanged
 
@@ -395,7 +395,7 @@ No custom Firefox `userChrome.css` / `user.js` key remapping detected (profile i
 
 | Severity | Key Combination | Conflicting Components | Effective Live Behavior |
 | --- | --- | --- | --- |
-| **High** | `Super + V` | Hyprland `keybinds.json` (Clipboard history) **vs** WezTerm (`PasteFrom("Clipboard")`, changed from `Ctrl+V`) | **Hyprland wins globally.** Until the user chooses whether to rebind or remove Hyprland's `SUPER+V`, pressing `Super+V` opens Lucid Clipboard history instead of pasting in WezTerm (`Ctrl+Shift+V` remains available). |
+| **Resolved** | `Super + V` | Former Hyprland Clipboard history vs WezTerm Paste conflict **resolved & verified live** (`clipboard` on `65|V`, no `64|V` bind). | Resolved. |
 | **High** | `F1`, `F2`, `F3`, `F4`, `F5`, `F6`, `F8` | Hyprland `keybinds.json` (Audio/Brightness/RFKill) **vs** Dolphin, Lumen, Lens, Firefox, Neovim | **Hyprland wins globally** (left unchanged per user instruction). |
 | **Medium** | `F11` | Hyprland `keybinds.json` (Fullscreen) **vs** Firefox Fullscreen, Lucid Lens Immersive (`F11`), Dolphin Info Panel (`F11`) | **Hyprland wins globally** (left unchanged per user instruction). |
 | **Low** | `Ctrl + Space` | Former `tmux` vs `herdr` conflict **resolved** (`tmux` removed; `herdr` owns `Ctrl+Space`). | Resolved. |

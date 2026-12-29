@@ -1,9 +1,9 @@
 # Curated Applications & Packages Inventory
 # Snapshot date: 2026-12-28 | Arch Linux x86_64
 # Raw pacman snapshots:
-#   - packages/explicit-pacman.txt (126 explicitly installed packages)
+#   - packages/explicit-pacman.txt (124 explicitly installed packages)
 #   - packages/aur-packages.txt (3 AUR/foreign packages)
-#   - packages/all-packages-snapshot.txt (794 total installed packages)
+#   - packages/all-packages-snapshot.txt (790 total installed packages)
 #
 # Status legend:
 #   [ACTIVE]    Essential and actively used in the current environment
@@ -105,11 +105,11 @@ bluez-utils                 # [INACTIVE] bluetoothctl utilities
 
 ## === TERMINALS, SHELLS & MULTIPLEXERS ===
 wezterm                     # [ACTIVE] Primary GPU terminal emulator
-kitty                       # [REMOVAL PENDING] Superseded by WezTerm; run: sudo pacman -R kitty kitty-terminfo kitty-shell-integration
+# Removed packages (verified uninstalled 2026-12-28): kitty, kitty-terminfo, kitty-shell-integration, tmux
 konsole                     # [INACTIVE] KDE terminal emulator (installed, unused)
 fish                        # [OPTIONAL] Fish shell (configured with Starship; default inside Kitty)
 starship                    # [ACTIVE] Cross-shell prompt (Bash & Fish)
-tmux                        # [REMOVAL PENDING] Unused (replaced by Herdr); ~/.tmux.conf removed; run: sudo pacman -R tmux
+# (tmux removed 2026-12-28; Herdr retained with Ctrl+Space prefix)
 fastfetch                   # [OPTIONAL] System info fetcher (custom Lucid config)
 
 ## === EDITORS & DEVELOPMENT TOOLS ===

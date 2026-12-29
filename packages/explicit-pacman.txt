@@ -44,7 +44,6 @@ intel-media-driver 26.3.5-1
 jq 1.8.2-1
 kdeconnect 26.12.0-1
 kimageformats 6.33.0-2
-kitty 0.51.1-1
 konsole 26.12.0-1
 libnotify 0.8.9-1
 libpulse 17.0+r134+g77d25a1e6-2
@@ -91,7 +90,6 @@ starship 1.28.1-1
 sudo 1.9.17.p2-7
 tesseract 5.5.6-1
 tesseract-data-eng 2:4.1.0-5
-tmux 3.8_a-1
 ttf-dejavu 2.37+18+g9b5d1b2f-8
 ttf-jetbrains-mono-nerd 3.5.1-2
 ttf-liberation 2.1.5-2

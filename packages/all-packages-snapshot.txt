@@ -230,9 +230,6 @@ kirigami 6.33.0-1
 kirigami-addons 1.16.2-1
 kitemmodels 6.33.0-1
 kitemviews 6.33.0-1
-kitty 0.51.1-1
-kitty-shell-integration 0.51.1-1
-kitty-terminfo 0.51.1-1
 kjobwidgets 6.33.0-1
 kmod 34.4-1
 knewstuff 6.33.0-1
@@ -696,7 +693,6 @@ tesseract-data-osd 2:4.1.0-5
 tevent 1:0.17.4-2
 texinfo 7.3-3
 tinysparql 3.12.0-1
-tmux 3.8_a-1
 tomlplusplus 3.5.2-1
 tpm2-tss 4.2.2s-2
 tree-sitter 0.26.9-1

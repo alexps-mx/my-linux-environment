@@ -24,7 +24,7 @@ This environment follows a clear **hybrid Windows + Vim ergonomics** design:
    - `Super + H / J / K / L` -> Vim directional window focus; `Super + Ctrl + H / J / K / L` -> Swap windows.
    - `Super + 1..0` / `Super + Shift + 1..0` -> Switch / move across workspaces 1–10.
    - `Super + Ctrl + Left / Right` -> Previous / next existing workspace (Windows Virtual Desktop parity).
-   - `Super + Return` -> Terminal; `Super + E` -> File manager; `Super + V` -> Clipboard history; `Super + .` -> Emoji picker; `Super + I` -> Settings; `Super + A` -> Quick Settings; `Super + N` -> Notifications; `Super + Tab` -> Workspace overview.
+   - `Super + Return` -> Terminal; `Super + E` -> File manager; `Super + Shift + V` -> Clipboard history (`Super + V` reserved for WezTerm Paste); `Super + .` -> Emoji picker; `Super + I` -> Settings; `Super + A` -> Quick Settings; `Super + N` -> Notifications; `Super + Tab` -> Workspace overview.
 2. **`Alt` = Window Chrome, Session & App History**:
    - `Alt + F4` -> Close window (or dismiss exclusive Lucid overlay).
    - `Alt + Space` -> Windows-style Window System Menu (`R/M/S/N/X/C` + Move/Size submaps).
@@ -46,5 +46,5 @@ This environment follows a clear **hybrid Windows + Vim ergonomics** design:
 
 - Bare `F1`–`F6` and `F8` are globally bound to volume/brightness/rfkill in `keybinds.json`, shadowing application keys (`F1` help, `F2` rename, `F5` refresh) even though `XF86*` media keys are also bound.
 - `F11` is bound globally to Hyprland fullscreen, shadowing app-level `F11` handlers.
-- WezTerm `Super+V` Paste conflicts with Hyprland's global `SUPER+V` (Clipboard history), which was intentionally left unchanged.
+- WezTerm `Super+V` Paste and Hyprland `Super+Shift+V` Clipboard history no longer conflict (verified live).
 - See [`../audit/shortcuts.md`](../audit/shortcuts.md) for the complete inventory and conflict table.

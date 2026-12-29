@@ -38,7 +38,7 @@
     },
     {
       "id": "clipboard",
-      "keys": "SUPER + V",
+      "keys": "SUPER + SHIFT + V",
       "desc": "Clipboard history",
       "category": "Lucid",
       "type": "exec",

@@ -1,7 +1,7 @@
 # Applications & Software Audit
 
 **Audit Date:** 2026-12-28  
-**Snapshot Totals:** 126 explicitly installed `pacman` packages (`packages/explicit-pacman.txt`), 3 AUR/foreign packages (`packages/aur-packages.txt`), 794 total `pacman` packages (`packages/all-packages-snapshot.txt`), 0 Flatpak apps (`flatpak` not installed), plus several non-pacman tools installed under `~/` and `~/.local/bin/`.
+**Snapshot Totals:** 124 explicitly installed `pacman` packages (`packages/explicit-pacman.txt`), 3 AUR/foreign packages (`packages/aur-packages.txt`), 790 total `pacman` packages (`packages/all-packages-snapshot.txt`), 0 Flatpak apps (`flatpak` not installed), plus several non-pacman tools installed under `~/` and `~/.local/bin/`.
 
 ---
 
@@ -25,7 +25,7 @@
 | **uwsm** | Universal Wayland Session Manager | `0.28.0-1` | pacman | `/usr/share/wayland-sessions/hyprland-uwsm.desktop` | — | **Essential (Active)** |
 | **awww (`awww-daemon`)** | Animated Wayland wallpaper daemon | `0.12.1-1` | pacman | `~/.config/lucid/wallpaper-{outputs,transition}.conf` | Fade transition 1.0s @ 60fps | **Essential (Active)** |
 | **Matugen** | Material You color generator & template engine | `4.2.0-1` | pacman | `~/.config/matugen/config.toml`, `~/.config/matugen/templates/` | Drives Quickshell, Hyprland, Kitty, GTK3/4, Qt6, KDE, Starship | **Essential (Active)** |
-| **cliphist + wl-clipboard** | Wayland clipboard history daemon & tools | `0.7.0-2` / `2.3.0-1` | pacman | Spawned by Quickshell (`wl-paste --watch cliphist store`) | Integrated into Lucid Launcher (`Super+V`) | **Essential (Active)** |
+| **cliphist + wl-clipboard** | Wayland clipboard history daemon & tools | `0.7.0-2` / `2.3.0-1` | pacman | Spawned by Quickshell (`wl-paste --watch cliphist store`) | Integrated into Lucid Launcher (`Super+Shift+V`) | **Essential (Active)** |
 | **grim + slurp + hyprpicker + tesseract** | Screenshot capture, region selection, color picker, OCR | `1.5.0` / `1.5.0` / `0.4.8` / `5.5.6` | pacman | Controlled via LucidShot (`qs ipc call snap ...`) | Styled by Lucid Shell | **Essential (Active)** |
 | **wf-recorder** | Wayland screen recorder | `0.6.0-3` | pacman | Configured via `prefs.json` (`record*` keys) | Triggered from Lucid Control Centre | **Optional (Configured)** |
 | **Cava** | Audio spectrum visualizer backend | `1.0.0-2` | pacman | `~/.config/cava/quickshell.conf`, `~/.cache/quickshell/lucid-cava.conf` | Feeds Lucid desktop visualiser widgets (`w9`, `w10`) | **Essential (Active)** |
@@ -47,12 +47,12 @@
 | Application | Purpose | Version | Source | Config Location | Theme / Visuals | Status |
 | --- | --- | --- | --- | --- | --- | --- |
 | **WezTerm** | Primary GPU-accelerated terminal emulator (independent of Kitty) | `20260716-195552-76b606ec` | pacman | `~/.config/wezterm/{wezterm.lua,lucid-colors.conf,lucid-glass.conf}` | Own Lucid palette & opacity (`0.40`); `JetBrains Mono` + system `JetBrainsMono Nerd Font Mono` `10pt`, `25px` padding | **Essential (Active)** |
-| **Kitty** | Legacy secondary terminal emulator (no longer referenced by WezTerm, Dock, or Lucid specials) | `0.51.1-1` | pacman | `~/.config/kitty/` (legacy) | Pending `sudo pacman -R kitty kitty-terminfo kitty-shell-integration` | **Pending Removal** |
+| **Kitty** | Removed 2026-12-28 (`kitty`, `kitty-terminfo`, `kitty-shell-integration` uninstalled; leftover `~/.config/kitty/` dir unused) | — | Removed | — | — | **Removed** |
 | **Konsole** | KDE terminal emulator | `26.12.0-1` | pacman | None customized | Qt6/KDE theme | **Installed (Inactive)** |
 | **GNU Bash** | Default login & interactive shell | `5.3.20(1)` | pacman (`base`) | `~/.bashrc`, `~/.bash_profile`, `~/.bash_logout`, `/etc/inputrc` | Starship prompt | **Essential (Active)** |
 | **Fish** | Friendly interactive shell | `4.10.0-1` | pacman | `~/.config/fish/config.fish` | Starship prompt, no greeting; launched by Kitty | **Optional (Configured)** |
 | **Starship** | Cross-shell customizable prompt | `1.28.1-1` | pacman | `~/.config/starship.toml` | `[palettes.colors]` dynamically synced by `~/.config/lucid/sync-starship.sh` | **Essential (Active)** |
-| **tmux** | Legacy terminal multiplexer (`~/.tmux.conf` removed, backed up) | `3.8a` | pacman | Removed (backup in `backups/2026-12-28/home/.tmux.conf`) | — | **Pending Removal (`sudo pacman -R tmux`)** |
+| **tmux** | Removed 2026-12-28 (`tmux` uninstalled; `~/.tmux.conf` removed and backed up in `backups/2026-12-28/home/.tmux.conf`) | — | Removed | — | — | **Removed** |
 | **Herdr** | Multi-agent / workspace terminal multiplexer | `0.9.5` | Local binary (`~/.local/bin/herdr`) | `~/.config/herdr/config.toml`, `themes/Cyberpunk-Neon.toml` | Custom `Cyberpunk-Neon` transparent theme (`#C6FF36` / `#8DFF00` accents), `Ctrl+Space` prefix | **Essential (Active)** |
 
 ---

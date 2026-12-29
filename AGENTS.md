@@ -2,21 +2,21 @@
 
 ## 1. Current Repository State
 
-**Status:** Finalized & Applied User-Level Configuration Snapshot (updated 2026-12-28 on Arch Linux `7.3.11-arch1-2`, Hyprland `0.57.2`, Lucid Shell `1.21.2`).
+**Status:** Finalized & Verified Environment Snapshot (2026-12-28 on Arch Linux `7.3.11-arch1-2`, Hyprland `0.57.2`, Lucid Shell `1.21.2`).
 
 This repository documents and preserves the active Arch Linux + Hyprland + Lucid Shell environment. Pre-change originals from the initial read-only audit are preserved in [`backups/2026-12-28/`](backups/2026-12-28/) with a manifest (`MANIFEST.md`).
 
 ### Changes Applied on 2026-12-28
 1. **Dolphin as sole file manager:** `Super+E` launches `dolphin`; Dock pins `org.kde.dolphin`; `inode/directory` defaults to `org.kde.dolphin.desktop`; `hyprland-portals.conf` removes `lucid` (`FileChooser=kde;gtk;gnome`) and `~/.local/share/xdg-desktop-portal/portals/lucid.portal` was removed (backed up). Lumen itself was NOT deleted.
 2. **WezTerm independent of Kitty:** WezTerm now reads/watches its own `~/.config/wezterm/lucid-colors.conf` and `~/.config/wezterm/lucid-glass.conf`, uses system `JetBrainsMono Nerd Font Mono` (no `/usr/lib/kitty/fonts`), Matugen writes `[templates.wezterm]`, `apply-theme.sh` writes WezTerm's palette, and `Dock.qml`, `Specials.qml`, `lucid-specials.lua`, `modules/binds.lua`, and `pinned.json` prefer WezTerm.
-3. **WezTerm paste shortcut:** Changed ONLY `Ctrl+V` -> `Super+V` for Paste in `wezterm.lua`. (Note: Hyprland global `SUPER+V` clipboard history was intentionally left unchanged per user rule — documented conflict.)
-4. **tmux configuration removed:** `~/.tmux.conf` removed (backed up) and removed from active `config/`. **Herdr** (`Ctrl+Space` prefix) was left completely untouched.
+3. **WezTerm paste shortcut & clipboard rebind:** Changed `Ctrl+V` -> `Super+V` for Paste in `wezterm.lua`, and reassigned Lucid Shell clipboard history from `SUPER + V` to `SUPER + SHIFT + V` in `~/.config/lucid/keybinds.json` (backup in [`backups/2026-12-28-super-v/`](backups/2026-12-28-super-v/)).
+4. **tmux & Kitty removed:** Packages `kitty`, `kitty-terminfo`, `kitty-shell-integration`, and `tmux` are uninstalled (verified via `pacman -Q`). `~/.tmux.conf` was removed (backed up) and removed from active `config/`. **Herdr** (`Ctrl+Space` prefix) was left completely untouched.
 5. **ripgrep verified for Neovim:** `ripgrep 16.0.0-1` is already installed (`/usr/bin/rg`, dependency of `ripgrep-all`), and Neovim + `Snacks.picker.grep` detect it (`rg=1`).
-6. **Hyprland `F1`–`F6` and `F11`:** Intentionally left unchanged pending future user decision.
+6. **Hyprland `F1`–`F6` and `F11`:** Intentionally left unchanged (verified live via `hyprctl binds -j`).
 
-### Pending Interactive User Actions
-- `sudo pacman -R kitty kitty-terminfo kitty-shell-integration tmux` (requires interactive `sudo` password; verified no other packages depend on them).
-- Reload Hyprland / restart Lucid Shell (or log out and back in) so `Super+E`, `pinned.json`, `Dock.qml`, `Specials.qml`, and `xdg-desktop-portal` changes take effect in the running session.
+### Optional Remaining Cleanup / Decisions
+- Leftover inactive directory `~/.config/kitty/` remains on disk (not referenced by WezTerm or any active config; backed up in `backups/2026-12-28/config/kitty/`).
+- Restart Lucid Shell (or log out/in) if not yet restarted so `pinned.json`, `Dock.qml`, `Specials.qml`, and `xdg-desktop-portal` changes are all active in the running session (Hyprland `SUPER + SHIFT + V` / `SUPER + E` binds are already live).
 
 ## 2. Operating Rules
 
